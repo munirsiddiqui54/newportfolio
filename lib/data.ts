@@ -61,8 +61,12 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
     "I still approach every problem the way I did on day one: curious, a little stubborn, and unwilling to leave it half-solved. Every system I build teaches me something, and I write those lessons down so the next engineer doesn't have to learn them the hard way.",
     "If you're building something that needs to grow, I'd love to help build it with you.",
   ],
+  // Resume v23 (resume/resume_v23.tex)
   resume:
-    "https://drive.google.com/file/d/1Qit7mygOQnVf8qejqP9F0RxKZFosaqiY/view?usp=sharing",
+    "https://drive.google.com/file/d/1CtekIWU4eZhcUHv6rMoDLWk2QvnjFNVG/view?usp=sharing",
+  // Previous resume:
+  // resume:
+  //   "https://drive.google.com/file/d/1Qit7mygOQnVf8qejqP9F0RxKZFosaqiY/view?usp=sharing",
   skills: skillsArray,
   projects: projectArray,
   extracurriculars: [
