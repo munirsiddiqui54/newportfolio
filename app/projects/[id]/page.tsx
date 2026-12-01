@@ -47,7 +47,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
   ].filter((l) => l.url);
 
   return (
-    <div className="container mx-auto pt-8 max-w-6xl">
+    <div className="container mx-auto pt-4 sm:pt-8 max-w-6xl">
       <Link
         href="/projects"
         className="inline-flex items-center gap-2 text-gray-400 hover:text-white mb-6 transition-colors text-sm"
@@ -61,7 +61,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
           <p className="text-[11px] tracking-wider uppercase text-gray-400 mb-1.5">
             {project.date} · {chip}
           </p>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">{project.name}</h1>
+          <h1 className="text-xl sm:text-3xl md:text-4xl font-bold text-white">{project.name}</h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -71,7 +71,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
               href={url as string}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/5 text-sm text-gray-200 hover:bg-white/10 hover:text-white transition"
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-white/5 border border-white/5 text-xs sm:text-sm text-gray-200 hover:bg-white/10 hover:text-white transition"
             >
               <Icon size={16} /> {label}
             </Link>
@@ -79,7 +79,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
           {project.blog && (
             <Link
               href={project.blog}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/5 text-sm text-gray-200 hover:bg-white/10 hover:text-white transition"
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-white/5 border border-white/5 text-xs sm:text-sm text-gray-200 hover:bg-white/10 hover:text-white transition"
             >
               <BookOpen size={16} /> Read the case study
             </Link>
@@ -89,7 +89,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
               href={project.visit}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-[#1a1a1a] text-sm font-medium hover:bg-gray-200 transition"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-white text-[#1a1a1a] text-xs sm:text-sm font-medium hover:bg-gray-200 transition"
             >
               Visit Site <ArrowUpRight size={16} />
             </Link>
@@ -98,7 +98,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
       </div>
 
       {/* Media */}
-      <div className="relative w-full rounded-2xl overflow-hidden border border-white/5 bg-[#232323] mb-8 md:mb-10">
+      <div className="relative w-full rounded-xl sm:rounded-2xl overflow-hidden border border-white/5 bg-[#232323] mb-6 md:mb-10">
         {youtubeEmbedUrl ? (
           <iframe
             src={youtubeEmbedUrl}
@@ -125,10 +125,10 @@ export default async function ProjectDetail({ params }: { params: Params }) {
 
       {/* Content */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
-        <div className="lg:col-span-2 space-y-8">
+        <div className="lg:col-span-2 space-y-6 sm:space-y-8">
           <section>
             <h2 className="text-[11px] tracking-wider uppercase text-gray-400 mb-3">Overview</h2>
-            <p className="text-gray-300 leading-relaxed">{project.description}</p>
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{project.description}</p>
           </section>
 
           {project.keyPoints.length > 0 && (
@@ -138,7 +138,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
               </h2>
               <ul className="space-y-3">
                 {project.keyPoints.map((point, index) => (
-                  <li key={index} className="flex gap-3 text-gray-300">
+                  <li key={index} className="flex gap-2.5 sm:gap-3 text-sm sm:text-base text-gray-300">
                     <span className="mt-2.5 w-1 h-1 rounded-full bg-gray-400 shrink-0" aria-hidden />
                     <span className="leading-relaxed">{point}</span>
                   </li>
@@ -148,7 +148,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
           )}
         </div>
 
-        <aside className="bg-[#232323] rounded-2xl border border-white/5 p-5 h-fit">
+        <aside className="bg-[#232323] rounded-xl sm:rounded-2xl border border-white/5 p-4 sm:p-5 h-fit">
           {project.stack.length > 0 && (
           <>
           <h2 className="text-[11px] tracking-wider uppercase text-gray-400 mb-3">Tech Stack</h2>

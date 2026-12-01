@@ -18,7 +18,7 @@ export default function BlogCard({ blog }: { blog: BlogMeta }) {
           />
         </Link>
       )}
-      <div className="p-4 md:p-6 flex flex-col flex-1">
+      <div className="p-3.5 sm:p-4 md:p-6 flex flex-col flex-1">
         <div className="flex items-center gap-3 text-xs text-gray-400 mb-2">
           <span>{formatDate(blog.date)}</span>
           <span className="flex items-center gap-1">
@@ -26,12 +26,12 @@ export default function BlogCard({ blog }: { blog: BlogMeta }) {
           </span>
         </div>
         <Link href={href}>
-          <h3 className="text-base md:text-lg font-bold leading-snug mb-2 hover:text-white">
+          <h3 className="text-[15px] sm:text-base md:text-lg font-bold leading-snug mb-1.5 sm:mb-2 hover:text-white">
             {blog.title}
           </h3>
         </Link>
-        <p className="text-gray-400 text-sm line-clamp-3 flex-1">{blog.excerpt}</p>
-        <div className="flex flex-wrap gap-1.5 mt-4">
+        <p className="text-gray-400 text-[13px] sm:text-sm line-clamp-2 sm:line-clamp-3 flex-1">{blog.excerpt}</p>
+        <div className="hidden sm:flex flex-wrap gap-1.5 mt-4">
           {blog.tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
@@ -41,7 +41,7 @@ export default function BlogCard({ blog }: { blog: BlogMeta }) {
             </span>
           ))}
         </div>
-        <div className="mt-4 flex items-center gap-4 text-sm font-medium">
+        <div className="mt-3 sm:mt-4 flex items-center gap-4 text-[13px] sm:text-sm font-medium">
           <Link href={href} className="text-gray-200 hover:text-white flex items-center gap-1">
             Read article{" "}
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />

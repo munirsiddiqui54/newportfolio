@@ -34,7 +34,7 @@ export default async function BlogPost({ params }: { params: Params }) {
   if (!blog) notFound();
 
   return (
-    <article className="container mx-auto pt-8 max-w-3xl">
+    <article className="container mx-auto pt-4 sm:pt-8 max-w-3xl">
       <Link
         href="/blogs"
         className="flex items-center gap-2 text-gray-400 hover:text-white mb-6 transition-colors text-sm"
@@ -42,7 +42,7 @@ export default async function BlogPost({ params }: { params: Params }) {
         <ArrowLeft size={16} /> Back to Blog
       </Link>
 
-      <header className="mb-8 md:mb-10">
+      <header className="mb-6 md:mb-10">
         <div className="flex flex-wrap gap-1.5 mb-4">
           {blog.tags.map((tag) => (
             <span
@@ -53,7 +53,7 @@ export default async function BlogPost({ params }: { params: Params }) {
             </span>
           ))}
         </div>
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-4">
+        <h1 className="text-xl sm:text-3xl md:text-4xl font-bold leading-tight mb-3 sm:mb-4">
           {blog.title}
         </h1>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-400">
@@ -73,12 +73,12 @@ export default async function BlogPost({ params }: { params: Params }) {
         </div>
       </header>
 
-      <div className="text-gray-300 leading-relaxed text-[15px] md:text-base">
+      <div className="text-gray-300 leading-relaxed text-sm sm:text-[15px] md:text-base">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
             h2: ({ children }) => (
-              <h2 className="text-xl md:text-2xl font-bold text-white mt-10 mb-4">{children}</h2>
+              <h2 className="text-lg md:text-2xl font-bold text-white mt-8 sm:mt-10 mb-3 sm:mb-4">{children}</h2>
             ),
             h3: ({ children }) => (
               <h3 className="text-lg md:text-xl font-semibold text-white mt-8 mb-3">{children}</h3>

@@ -19,7 +19,7 @@ export default function SideCard({ href, image, title, meta, cta, external, cont
     <div className="group flex items-stretch w-full sm:w-auto sm:max-w-[360px] rounded-xl overflow-hidden bg-white/[0.03] border border-white/5 transition-all duration-300 hover:border-white/15 hover:bg-white/[0.05]">
       <Link
         href={href}
-        className={`relative w-20 sm:w-24 shrink-0 overflow-hidden ${contain ? "bg-white" : ""}`}
+        className={`relative w-[4.5rem] sm:w-24 shrink-0 overflow-hidden ${contain ? "bg-white" : ""}`}
       >
         <Image
           src={image || "/placeholder.svg"}
@@ -32,12 +32,12 @@ export default function SideCard({ href, image, title, meta, cta, external, cont
         />
       </Link>
 
-      <div className="min-w-0 px-3.5 py-2.5 flex flex-col justify-center">
+      <div className="min-w-0 px-3 py-2 sm:px-3.5 sm:py-2.5 flex flex-col justify-center">
         <p className="text-[10px] tracking-wider uppercase text-gray-400 truncate">{meta}</p>
         <Link href={href} className="min-w-0">
-          <h4 className="text-sm font-medium text-white truncate">{title}</h4>
+          <h4 className="text-[13px] sm:text-sm font-medium text-white truncate">{title}</h4>
         </Link>
-        <div className="mt-1 flex items-center gap-3 text-xs whitespace-nowrap">
+        <div className="mt-1 flex items-center gap-3 text-[11px] sm:text-xs whitespace-nowrap">
           <Link
             href={href}
             className="inline-flex items-center gap-1 text-gray-200 hover:text-white transition"

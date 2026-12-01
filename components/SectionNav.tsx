@@ -39,7 +39,7 @@ const PAGES: Item[] = [
 
 const railClass =
   // Subdued at rest; full strength when the pointer is over it.
-  "fixed z-40 flex items-center gap-1 p-1.5 rounded-full bg-[#262626]/50 backdrop-blur-md border border-white/5 shadow-lg shadow-black/30 " +
+  "fixed z-40 flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-[#262626]/50 backdrop-blur-md border border-white/5 shadow-lg shadow-black/30 " +
   "opacity-60 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 " +
   // mobile: horizontal pill at the bottom; desktop: vertical rail on the right
   "bottom-4 left-1/2 -translate-x-1/2 flex-row " +
@@ -56,12 +56,12 @@ function ItemButton({
   onClick?: () => void;
   href?: string;
 }) {
-  const cls = `group relative w-10 h-10 rounded-full flex items-center justify-center transition ${
+  const cls = `group relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition ${
     active ? "bg-white/80 text-[#1a1a1a]" : "text-gray-400 hover:text-white hover:bg-white/10"
   }`;
   const content = (
     <>
-      <item.icon size={18} />
+      <item.icon size={17} />
       {/* Tooltip (desktop) */}
       <span className="hidden md:block absolute right-full mr-3 px-2 py-1 rounded-md bg-[#1a1a1a] border border-white/10 text-xs text-white whitespace-nowrap opacity-0 pointer-events-none transition-opacity group-hover:opacity-100">
         {item.label}

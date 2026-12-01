@@ -22,15 +22,15 @@ const ProfessionalJourney = ({
   return (
     <div>
       {showHeading && (
-        <div className="flex justify-between items-center my-4 md:my-6">
-          <h3 className="text-lg md:text-xl font-bold flex items-center gap-2">
+        <div className="flex justify-between items-center my-3 sm:my-4 md:my-6">
+          <h3 className="text-base sm:text-lg md:text-xl font-bold flex items-center gap-2">
             <Briefcase className="text-gray-300" size={18} />
             {heading}
           </h3>
           {link && (
             <Link
               href={link.href}
-              className="flex items-center gap-1 sm:gap-2 text-gray-300 hover:text-white transition-colors text-sm sm:text-base"
+              className="flex items-center gap-1 sm:gap-2 text-gray-300 hover:text-white transition-colors text-xs sm:text-base"
             >
               {link.label}
               <ArrowRight size={14} className="sm:w-4 sm:h-4" />
@@ -39,7 +39,7 @@ const ProfessionalJourney = ({
         </div>
       )}
 
-      <div className="space-y-4">
+      <div className="space-y-3 sm:space-y-4">
         {roles.map((exp) => (
           <ExperienceCard key={exp.company} exp={exp} />
         ))}

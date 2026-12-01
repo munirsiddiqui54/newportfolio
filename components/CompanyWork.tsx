@@ -9,14 +9,14 @@ export default function CompanyWork({ company }: { company: string }) {
   if (!role) return null;
 
   return (
-    <section id="work" className="mt-12 md:mt-20 scroll-mt-6">
-      <div className="flex justify-between items-center mb-5 md:mb-8">
-        <h2 className="text-xl sm:text-2xl font-bold">
+    <section id="work" className="mt-10 md:mt-20 scroll-mt-6">
+      <div className="flex justify-between items-center mb-4 md:mb-8">
+        <h2 className="text-lg sm:text-2xl font-bold">
           Currently at <span className="gradient-text">{company}</span>
         </h2>
         <Link
           href="/experience"
-          className="flex items-center gap-1 sm:gap-2 text-gray-300 hover:text-white transition-colors text-sm sm:text-base"
+          className="flex items-center gap-1 sm:gap-2 text-gray-300 hover:text-white transition-colors text-xs sm:text-base"
         >
           Full experience
           <ArrowRight size={14} className="sm:w-4 sm:h-4" />

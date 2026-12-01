@@ -34,29 +34,29 @@ export default function ProjectCard({
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-md text-white text-xs font-medium">
+        <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-black/50 backdrop-blur-md text-white text-[10px] sm:text-xs font-medium">
           {chip}
         </span>
       </Link>
 
       {/* Body */}
-      <div className="px-4 pt-4 pb-3 flex flex-col flex-1">
-        <p className="text-[11px] tracking-wider uppercase text-gray-400 mb-1.5">
+      <div className="px-3 pt-3 pb-2 sm:px-4 sm:pt-4 sm:pb-3 flex flex-col flex-1">
+        <p className="text-[10px] sm:text-[11px] tracking-wider uppercase text-gray-400 mb-1 sm:mb-1.5">
           {project.date}
         </p>
         <Link href={href}>
-          <h3 className="text-base md:text-lg font-semibold text-white leading-snug mb-1.5">
+          <h3 className="text-sm sm:text-base md:text-lg font-semibold text-white leading-snug mb-1 sm:mb-1.5">
             {project.name}
           </h3>
         </Link>
-        <p className={`text-gray-400 text-sm ${compact ? "line-clamp-2" : "line-clamp-3"}`}>
+        <p className={`text-gray-400 text-[13px] sm:text-sm ${compact ? "hidden sm:line-clamp-2" : "line-clamp-3"}`}>
           {project.description}
         </p>
       </div>
 
       {/* Stack strip */}
       {shownStack.length > 0 && (
-        <div className="mx-4 px-3 py-2 rounded-lg bg-white/[0.04] flex items-center gap-2 text-xs text-gray-400">
+        <div className={`mx-3 sm:mx-4 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-white/[0.04] items-center gap-2 text-xs text-gray-400 ${compact ? "hidden sm:flex" : "flex"}`}>
           <div className="flex -space-x-1.5 shrink-0">
             {shownStack.map((tech) => (
               <span
@@ -82,8 +82,8 @@ export default function ProjectCard({
       )}
 
       {/* Footer */}
-      <div className="mt-3 mx-4 border-t border-white/5 py-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-0.5 min-w-0">
+      <div className="mt-2 sm:mt-3 mx-3 sm:mx-4 border-t border-white/5 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+        <div className={`items-center gap-0.5 min-w-0 ${compact ? "hidden sm:flex" : "flex"}`}>
           {quickLinks.map(({ url, label, Icon }) => (
             <Link
               key={label}
@@ -101,7 +101,7 @@ export default function ProjectCard({
         <Link
           href={href}
           className={`inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap rounded-lg bg-white text-[#1a1a1a] font-medium hover:bg-gray-200 transition ${
-            compact ? "px-3 py-1.5 text-xs" : "px-3.5 py-2 text-xs sm:text-sm"
+            compact ? "w-full sm:w-auto justify-center px-3 py-1.5 text-xs" : "px-3.5 py-2 text-xs sm:text-sm"
           }`}
         >
           View Project <ArrowUpRight size={15} />

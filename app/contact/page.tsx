@@ -41,25 +41,25 @@ export default function Contact() {
 
   return (
     <div className="container mx-auto pt-8">
-      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
+      <h1 className="text-xl sm:text-3xl md:text-4xl font-bold mb-1.5 sm:mb-6">
         Get In <span className="gradient-text">Touch</span>
       </h1>
-      <p className="text-gray-400 mb-6 sm:mb-8 text-sm sm:text-base">
+      <p className="text-gray-400 mb-5 sm:mb-8 text-sm sm:text-base">
         Hiring, collaborating, or just want to talk systems? My inbox is open.
       </p>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-8">
         {/* Contact Information */}
-        <div className="lg:col-span-2 bg-[#232323] rounded-2xl border border-white/5 p-6 sm:p-8">
-          <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
+        <div className="lg:col-span-2 bg-[#232323] rounded-xl sm:rounded-2xl border border-white/5 p-4 sm:p-8">
+          <h2 className="text-base sm:text-xl font-semibold mb-3 sm:mb-6">
             Contact Information
           </h2>
           <Socials />
         </div>
 
         {/* Contact Form */}
-        <div className="lg:col-span-3 bg-[#232323] rounded-2xl border border-white/5 p-6 sm:p-8">
-          <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
+        <div className="lg:col-span-3 bg-[#232323] rounded-xl sm:rounded-2xl border border-white/5 p-4 sm:p-8">
+          <h2 className="text-base sm:text-xl font-semibold mb-3 sm:mb-6">
             Send Me a Message
           </h2>
           <form ref={form} onSubmit={sendEmail} className="space-y-4">

@@ -13,13 +13,13 @@ export default function Blogs() {
   const blogs = getAllBlogs();
 
   return (
-    <div className="container mx-auto pt-8">
+    <div className="container mx-auto pt-4 sm:pt-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 md:mb-10">
         <div>
-          <h1 className="text-2xl md:text-4xl font-bold mb-2">
+          <h1 className="text-xl sm:text-2xl md:text-4xl font-bold mb-1.5 sm:mb-2">
             Engineering <span className="gradient-text">Blog</span>
           </h1>
-          <p className="text-gray-400 max-w-2xl">
+          <p className="text-gray-400 text-sm sm:text-base max-w-2xl">
             Write-ups from real production work: how the systems were designed, what
             we changed, and why.
           </p>
