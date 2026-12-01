@@ -4,7 +4,7 @@ import profileData from "@/lib/data";
 
 const Socials = () => {
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <ContactLink
         icon={<Phone size={20} />}
         title="Phone"
@@ -55,9 +55,9 @@ const ContactLink = ({
     href={href}
     target={title != "Phone" && title != "Email" ? "_blank" : ""}
     rel="noopener noreferrer"
-    className="flex items-center gap-4 text-gray-300 hover:text-white transition-colors"
+    className="flex items-center gap-4 -mx-2 px-2 py-1.5 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
   >
-    <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center">
+    <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center shrink-0">
       {icon}
     </div>
     <div>

@@ -16,6 +16,8 @@ export interface Project {
   visit: string;
   playstore?: string;
   isFreelance?: boolean;
+  /** Company the project was delivered at, shown as a tag (e.g. "DigiplusIT"). */
+  company?: string;
   blog?: string;
 }
 
@@ -56,7 +58,99 @@ const allProjects: Project[] = [
     ],
     github: "",
     visit: "https://postcard.travel",
+    company: "DigiplusIT",
     blog: "/blogs/scaling-postcard-2-0-ecs-fargate",
+  },
+  // Social Intro
+  {
+    id: "social-intro",
+    name: "Social Intro",
+    description:
+      "An event networking platform that turns offline events into meaningful connections. Organizers create an event and share a QR code; attendees check in, introduce themselves with a selfie and four lines, and appear on a live attendee wall.",
+    photo: "/Photos/socialintro.png",
+    date: "2026",
+    status: "Completed",
+    stack: [],
+    keyPoints: [
+      "Event creation with a unique event code and QR code for instant attendee registration.",
+      "Check-in by QR scan, event ID or invite link, with no app download required.",
+      "Quick social intros (selfie plus four lines) so attendees can break the ice with context.",
+      "Live attendee wall for on-venue screens and check-in tracking for organizers.",
+    ],
+    github: "",
+    visit: "https://socialintro.com/",
+    company: "DigiplusIT",
+  },
+  // Mali Milan
+  {
+    id: "mali-milan",
+    name: "Rajasthani Mali Milan",
+    description:
+      "A bilingual (English and Hindi) community platform for the Rajasthani Mali samaj, with an interactive world map of community groups, a devotional Bhakti section and a business directory.",
+    photo: "/Photos/malimilan.png",
+    date: "2026",
+    status: "Completed",
+    stack: [],
+    keyPoints: [
+      "Interactive globe map where members zoom in and tap a pin to open a local Samaj.",
+      "Business directory connecting community members and their businesses.",
+      "Bhakti section for devotional content.",
+      "English and Hindi language support with member sign-in.",
+    ],
+    github: "",
+    visit: "https://mali-milan.in/",
+    company: "DigiplusIT",
+  },
+  // StepUp Pro - Trainee
+  {
+    id: "stepup-trainee",
+    name: "StepUp Pro – Trainee",
+    description:
+      "A mobile app for sports trainees to follow their training batch: upcoming and past sessions, automatic attendance tracking, a monthly calendar and instant updates from their trainer.",
+    photo: "/Photos/stepup-trainee.png",
+    date: "Jul 2025 - Oct 2025",
+    status: "Completed",
+    stack: [
+      { skill: "React Native", img: `${DEVICON}/react/react-original.svg` },
+      { skill: "Expo", img: "https://cdn.simpleicons.org/expo" },
+      { skill: "Express.js", img: `${DEVICON}/express/express-original.svg` },
+    ],
+    keyPoints: [
+      "Session feed showing upcoming and past sessions with time, location and details.",
+      "Attendance tracked automatically, with a personal attendance record.",
+      "Calendar view of the month, with tap-through to each session.",
+      "Push notifications for session changes, batch assignments and trainer updates.",
+      "Shipped to the Play Store with EAS builds and OTA updates.",
+    ],
+    github: "",
+    visit: "",
+    playstore: "https://play.google.com/store/apps/details?id=in.stepuppro.trainee",
+    company: "Heizen",
+  },
+  // StepUp Pro - Trainer
+  {
+    id: "stepup-trainer",
+    name: "StepUp Pro – Trainer",
+    description:
+      "A trainer-only mobile app for coaches to complete onboarding and document verification, manage their assigned batches and keep track of daily sessions.",
+    photo: "/Photos/stepup-trainer.png",
+    date: "Jul 2025 - Oct 2025",
+    status: "Completed",
+    stack: [
+      { skill: "React Native", img: `${DEVICON}/react/react-original.svg` },
+      { skill: "Expo", img: "https://cdn.simpleicons.org/expo" },
+      { skill: "Express.js", img: `${DEVICON}/express/express-original.svg` },
+    ],
+    keyPoints: [
+      "Mobile-number sign-up with onboarding for sports, areas and verification documents, reviewed by admins.",
+      "Home screen of ongoing, upcoming and completed batches with session details.",
+      "Calendar for any date, plus an Activity feed of batch, document and assignment notifications.",
+      "Shipped to the Play Store with EAS builds and OTA updates.",
+    ],
+    github: "",
+    visit: "",
+    playstore: "https://play.google.com/store/apps/details?id=in.stepuppro.trainer",
+    company: "Heizen",
   },
   // Exmedco
   {
@@ -563,7 +657,7 @@ const allProjects: Project[] = [
       "Integrated inquiry and lead-generation workflows for global healthcare clients and distributors.",
     ],
     github: "",
-    visit: "https://fhyglobal.vercel.app",
+    visit: "https://fhyglobal.com",
     youtube: "",
   },
 
@@ -612,12 +706,14 @@ const allProjects: Project[] = [
 // Strongest, most relevant work first; anything not listed keeps its original order.
 const FEATURED_ORDER = [
   "postcard-2",
+  "social-intro",
+  "mali-milan",
   "live-polling-system",
+  "be-the-local",
   "pharmakwik",
   "iot-agriculture",
   "fhy-global",
   "exmedco",
-  "be-the-local",
   "serverless-todo-app",
 ];
 
@@ -630,5 +726,20 @@ const projectArray: Project[] = allProjects
   .map((p, i) => ({ p, i }))
   .sort((a, b) => rank(a.p.id) - rank(b.p.id) || a.i - b.i)
   .map(({ p }) => p);
+
+/** Which group a project belongs to: the company it was delivered at, Freelance, or Side Projects. */
+export const projectCategory = (p: Project): string =>
+  p.company ?? (p.isFreelance ? "Freelance" : "Side Projects");
+
+/** Group order used for the /projects filter capsules and sections. */
+export const PROJECT_CATEGORIES = ["DigiplusIT", "Heizen", "Freelance", "Side Projects"];
+
+/** Side projects highlighted on the home page, in display order. */
+export const FEATURED_SIDE_PROJECTS = [
+  "live-polling-system",
+  "iot-agriculture",
+  "aromas-haven",
+  "pet-compass",
+];
 
 export default projectArray;

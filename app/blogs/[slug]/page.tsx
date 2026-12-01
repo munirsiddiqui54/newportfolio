@@ -62,6 +62,14 @@ export default async function BlogPost({ params }: { params: Params }) {
           <span className="flex items-center gap-1">
             <Clock size={14} /> {blog.readTime}
           </span>
+          <Link
+            href={blog.canonical ?? MEDIUM_PROFILE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 text-gray-300 hover:text-white transition-colors"
+          >
+            Read on Medium <ExternalLink size={14} />
+          </Link>
         </div>
       </header>
 

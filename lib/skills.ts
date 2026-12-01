@@ -193,7 +193,7 @@ export interface Skill {
           },
           {
             skill: "MCP",
-            img: "https://cdn.simpleicons.org/modelcontextprotocol/white",
+            img: "https://cdn.simpleicons.org/modelcontextprotocol",
           },
           {
             skill: "Turborepo",

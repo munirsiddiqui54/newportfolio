@@ -12,7 +12,7 @@ export default function ProjectCard({
   isFeature?: boolean;
 }) {
   const href = `/projects/${project.id}`;
-  const chip = project.isFreelance ? "Freelance" : project.status;
+  const chip = project.company ?? (project.isFreelance ? "Freelance" : project.status);
   const maxStack = compact ? 3 : 4;
   const shownStack = project.stack.slice(0, maxStack);
   const extraStack = project.stack.length - shownStack.length;
@@ -83,7 +83,7 @@ export default function ProjectCard({
 
       {/* Footer */}
       <div className="mt-3 mx-4 border-t border-white/5 py-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5 min-w-0">
           {quickLinks.map(({ url, label, Icon }) => (
             <Link
               key={label}
@@ -100,7 +100,9 @@ export default function ProjectCard({
         </div>
         <Link
           href={href}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-[#1a1a1a] text-xs sm:text-sm font-medium hover:bg-gray-200 transition"
+          className={`inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap rounded-lg bg-white text-[#1a1a1a] font-medium hover:bg-gray-200 transition ${
+            compact ? "px-3 py-1.5 text-xs" : "px-3.5 py-2 text-xs sm:text-sm"
+          }`}
         >
           View Project <ArrowUpRight size={15} />
         </Link>

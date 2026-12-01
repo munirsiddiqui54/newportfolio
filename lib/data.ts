@@ -9,6 +9,10 @@ export interface Experience {
   type: string;
   description: string;
   highlights?: string[];
+  /** Project ids (lib/projects.ts) delivered in this role, shown as side cards. */
+  projects?: string[];
+  /** Blog slugs (blogs/*.md) written about this role. */
+  blogs?: string[];
   skills: string[];
 }
 
@@ -108,8 +112,8 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
     {
       company: "DigiplusIT",
       icon: "/Photos/Company/digiplusit.png",
-      position: "Software Development Engineer Intern",
-      type: "Internship",
+      position: "Software Development Engineer",
+      type: "Full-time",
       duration: "Jan 2026 - Present",
       description:
         "Working on Postcard 2.0 across architecture, infrastructure and delivery: moving it from a single server to a multi-AZ AWS platform and running it across four environments.",
@@ -120,6 +124,8 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
         "Cut API response times by 80% with Redis caching after load testing with Autocannon and Locust, keeping every endpoint under 1 second",
         "Built an AI development workflow in Claude Code with specialist subagents and MCP integrations (Figma, Jira, Playwright, Notion)",
       ],
+      projects: ["postcard-2", "social-intro", "mali-milan"],
+      blogs: ["scaling-postcard-2-0-ecs-fargate", "claude-code-full-development-team"],
       skills: ["AWS ECS", "Terraform", "Docker", "GitHub Actions", "PostgreSQL", "Redis", "Playwright", "Claude Code"],
     },
     {
@@ -136,6 +142,7 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
         "Brought every page to a 95+ Lighthouse performance score by fixing rendering and loading bottlenecks",
         "Containerized backend services with Docker and deployed them on GCP VMs",
       ],
+      projects: ["stepup-trainee", "stepup-trainer"],
       skills: ["Next.js", "Express.js", "React Native", "Expo EAS", "Docker", "GCP", "Lighthouse"],
     },
     {
@@ -143,7 +150,7 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
       icon: "/Photos/Company/tciaglobal.png",
       position: "Cloud Computing Intern",
       type: "Remote Internship",
-      duration: "Apr 2025 - Present",
+      duration: "Apr 2025 - Jun 2025",
       description:
         "Gained hands-on experience with major cloud platforms (AWS, GCP, Azure), implementing over 15 core services including compute, storage, and networking components to build scalable and resilient cloud-native applications.",
       skills: ["AWS", "Cloud Computing", "DevOps"],

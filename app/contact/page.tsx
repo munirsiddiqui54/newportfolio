@@ -45,28 +45,28 @@ export default function Contact() {
         Get In <span className="gradient-text">Touch</span>
       </h1>
       <p className="text-gray-400 mb-6 sm:mb-8 text-sm sm:text-base">
-        Feel free to reach out for collaborations or just a friendly hello
+        Hiring, collaborating, or just want to talk systems? My inbox is open.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
         {/* Contact Information */}
-        <div className="card-bg rounded-xl p-6 sm:p-8">
-          <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">
+        <div className="lg:col-span-2 bg-[#232323] rounded-2xl border border-white/5 p-6 sm:p-8">
+          <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
             Contact Information
           </h2>
           <Socials />
         </div>
 
         {/* Contact Form */}
-        <div className="card-bg rounded-xl p-6 sm:p-8">
-          <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">
+        <div className="lg:col-span-3 bg-[#232323] rounded-2xl border border-white/5 p-6 sm:p-8">
+          <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
             Send Me a Message
           </h2>
           <form ref={form} onSubmit={sendEmail} className="space-y-4">
             <div>
               <label
                 htmlFor="name"
-                className="block text-sm sm:text-base font-medium mb-2"
+                className="block text-[11px] tracking-wider uppercase text-gray-400 mb-2"
               >
                 Name
               </label>
@@ -77,14 +77,14 @@ export default function Contact() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 focus:border-white/40 focus:outline-none transition"
               />
             </div>
 
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm sm:text-base font-medium mb-2"
+                className="block text-[11px] tracking-wider uppercase text-gray-400 mb-2"
               >
                 Email
               </label>
@@ -95,14 +95,14 @@ export default function Contact() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 focus:border-white/40 focus:outline-none transition"
               />
             </div>
 
             <div>
               <label
                 htmlFor="message"
-                className="block text-sm sm:text-base font-medium mb-2"
+                className="block text-[11px] tracking-wider uppercase text-gray-400 mb-2"
               >
                 Message
               </label>
@@ -113,14 +113,14 @@ export default function Contact() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
-                className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 focus:border-white/40 focus:outline-none transition"
               />
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 rounded-lg text-white bg-gradient-to-r from-[#ca49b4] to-[#5662ea] text-lg sm:text-xl hover:opacity-80 transition-opacity"
+              className="w-full py-3 rounded-lg bg-white text-[#1a1a1a] font-medium hover:bg-gray-200 disabled:opacity-60 transition"
             >
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>

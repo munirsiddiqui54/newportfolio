@@ -34,7 +34,7 @@ const About = () => {
                 className="group relative"
               >
                 {/* Skill icon container */}
-                <div className="bg-gray-800/70 rounded-xl hover:bg-gray-700/90 p-2 md:p-3 transition-all duration-300 transform hover:scale-110 z-10 hover:shadow-lg hover:shadow-black/40">
+                <div className="bg-gray-100 rounded-xl hover:bg-white p-2 md:p-3 transition-all duration-300 transform hover:scale-110 z-10 hover:shadow-lg hover:shadow-black/40">
                   <img
                     src={skill.img}
                     alt={skill.skill}
@@ -83,48 +83,33 @@ const About = () => {
     </div>
   );
 
-  const ExperienceCard = () => (
-    <div className="card-bg rounded-xl p-4 md:p-8 flex-1">
-      <ProfessionalJourney />
-      {/* <ExtraXurricular /> */}
-    </div>
-  );
-
   return (
-    <div>
-      {/* About - Reduced top margin for mobile */}
-      <div className="mt-10 md:mt-20">
-        <h1 className="text-2xl font-bold mb-4 md:mb-6">
-          About <span className="gradient-text">Me</span>
-        </h1>
+    <section id="about" className="mt-10 md:mt-20 scroll-mt-6">
+      <h1 className="text-2xl font-bold mb-4 md:mb-6">
+        About <span className="gradient-text">Me</span>
+      </h1>
 
-        {/* Desktop Layout - Original order */}
-        <div className="hidden lg:grid grid-cols-2 gap-8">
-          {/* Left column: Skills and Contact */}
-          <div className="space-y-8">
-            <SkillsCard />
-            <ConnectCard />
-          </div>
-
-          {/* Right column: Experience Timeline */}
-          <div className="flex flex-col">
-            <ExperienceCard />
-          </div>
-        </div>
-
-        {/* Mobile Layout - Reordered components */}
-        <div className="grid grid-cols-1 gap-4 lg:hidden">
-          {/* Skills first */}
+      {/* One DOM tree (so section ids stay unique); CSS order handles layout.
+          Desktop: story + skills beside contact, then the full-width journey.
+          Mobile: story + skills, journey, then contact. */}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:gap-8 lg:items-start">
+        <div className="order-1 lg:col-span-2">
           <SkillsCard />
-
-          {/* Experience second */}
-          <ExperienceCard />
-
-          {/* Let's Connect last (for mobile only) */}
+        </div>
+        <div className="order-3 lg:order-2">
           <ConnectCard />
         </div>
+        {/* DigiplusIT already has its own "Currently at" section higher up the home page */}
+        <div id="experience" className="order-2 lg:order-3 lg:col-span-3 scroll-mt-6">
+          <ProfessionalJourney
+            heading="Previous Experience"
+            exclude={["DigiplusIT"]}
+            link={{ href: "/experience", label: "Full experience" }}
+          />
+          {/* <ExtraXurricular /> */}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -6,17 +6,23 @@ import { ArrowRight, FileText, Github, Linkedin, PenLine } from "lucide-react";
 import About from "@/components/About";
 import BlogCard from "@/components/BlogCard";
 import ProjectCard from "@/components/project-card";
+import CompanyWork from "@/components/CompanyWork";
+import SideCard from "@/components/SideCard";
+import { FEATURED_SIDE_PROJECTS } from "@/lib/projects";
 
 const CORE_STACK = ["AWS", "Node.js", "Next.js", "Docker", "PostgreSQL"];
 
 export default function Home() {
   const blogs = getAllBlogs();
-  const featured = profileData.projects.slice(0, 4);
+  const featured = FEATURED_SIDE_PROJECTS.map((id) =>
+    profileData.projects.find((p) => p.id === id)
+  ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const freelance = profileData.projects.filter((p) => p.isFreelance);
 
   return (
     <div className="container mx-auto sm:px-6 pt-10 md:pt-24">
       {/* ---------- Hero ---------- */}
-      <section className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10">
+      <section id="top" className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10 scroll-mt-24">
         <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-60 md:h-60 relative rounded-full overflow-hidden border-4 border-white/10 shrink-0">
           <Image
             src={profileData.avatar || "/placeholder.svg"}
@@ -86,14 +92,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Featured projects ---------- */}
-      <section className="mt-12 md:mt-20">
+      {/* ---------- Current company ---------- */}
+      <CompanyWork company="DigiplusIT" />
+
+      {/* ---------- Featured side projects ---------- */}
+      <section id="side-projects" className="mt-12 md:mt-20 scroll-mt-6">
         <div className="flex justify-between items-center mb-5 md:mb-8">
           <h2 className="text-xl sm:text-2xl font-bold">
-            Featured <span className="gradient-text">Projects</span>
+            Featured <span className="gradient-text">Side Projects</span>
           </h2>
           <Link
-            href="/projects"
+            href="/projects?category=Side%20Projects"
             className="flex items-center gap-1 sm:gap-2 text-gray-300 hover:text-white transition-colors text-sm sm:text-base"
           >
             View All
@@ -108,9 +117,44 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- Freelance ---------- */}
+      {freelance.length > 0 && (
+        <section id="freelance" className="mt-12 md:mt-20 scroll-mt-6">
+          <div className="flex justify-between items-center mb-5 md:mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold">
+              Freelance <span className="gradient-text">Work</span>
+            </h2>
+            <Link
+              href="/projects?category=Freelance"
+              className="flex items-center gap-1 sm:gap-2 text-gray-300 hover:text-white transition-colors text-sm sm:text-base"
+            >
+              View All
+              <ArrowRight size={14} className="sm:w-4 sm:h-4" />
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {freelance.map((p) => (
+              <SideCard
+                key={p.id}
+                href={`/projects/${p.id}`}
+                image={p.photo}
+                title={p.name}
+                meta={p.date}
+                cta="Learn more"
+                external={
+                  p.visit
+                    ? { href: p.visit, label: p.visit.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") }
+                    : undefined
+                }
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ---------- Writing ---------- */}
       {blogs.length > 0 && (
-        <section className="mt-12 md:mt-20">
+        <section id="writing" className="mt-12 md:mt-20 scroll-mt-6">
           <div className="flex justify-between items-center mb-5 md:mb-8">
             <h2 className="text-xl sm:text-2xl font-bold">
               Latest <span className="gradient-text">Writing</span>
@@ -123,9 +167,16 @@ export default function Home() {
               <ArrowRight size={14} className="sm:w-4 sm:h-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {blogs.slice(0, 2).map((blog) => (
-              <BlogCard key={blog.slug} blog={blog} />
+          {/* Same card width as the /blogs grid (a third of the row on desktop), centred so
+              two posts don't stretch; a third post fills the row. */}
+          <div className="flex flex-wrap justify-start gap-6">
+            {blogs.slice(0, 3).map((blog) => (
+              <div
+                key={blog.slug}
+                className="flex w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+              >
+                <BlogCard blog={blog} />
+              </div>
             ))}
           </div>
         </section>
