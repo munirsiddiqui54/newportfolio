@@ -16,9 +16,71 @@ export interface Project {
   visit: string;
   playstore?: string;
   isFreelance?: boolean;
+  blog?: string;
 }
 
-const projectArray: Project[] = [
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+
+const allProjects: Project[] = [
+  // Postcard 2.0
+  {
+    id: "postcard-2",
+    name: "Postcard 2.0",
+    description:
+      "A production travel platform for curated mini-vacations, rebuilt from a single server into a multi-AZ AWS architecture. The product spans a public website, an editorial admin dashboard, a REST API and an end-to-end test suite in one Turborepo monorepo, shipped through test-gated CI/CD.",
+    photo: "/Photos/postcard.png",
+    date: "Jan 2026 - Present",
+    status: "In Progress",
+    stack: [
+      { skill: "Next.js", img: `${DEVICON}/nextjs/nextjs-original.svg` },
+      { skill: "Express.js", img: `${DEVICON}/express/express-original.svg` },
+      { skill: "Prisma", img: `${DEVICON}/prisma/prisma-original.svg` },
+      { skill: "PostgreSQL", img: `${DEVICON}/postgresql/postgresql-original.svg` },
+      { skill: "Redis", img: `${DEVICON}/redis/redis-original.svg` },
+      { skill: "Docker", img: `${DEVICON}/docker/docker-original.svg` },
+      {
+        skill: "AWS ECS Fargate",
+        img: "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      },
+      { skill: "Terraform", img: `${DEVICON}/terraform/terraform-original.svg` },
+      { skill: "GitHub Actions", img: `${DEVICON}/githubactions/githubactions-original.svg` },
+      { skill: "Playwright", img: `${DEVICON}/playwright/playwright-original.svg` },
+    ],
+    keyPoints: [
+      "Re-architected a single server running APIs and a headless CMS into a decoupled three-tier platform on AWS ECS Fargate, ALB and RDS PostgreSQL across 2 Availability Zones.",
+      "Locked down the network with public/private subnets and chained security groups: only the ALB is internet-facing, and the database accepts traffic only from ECS.",
+      "Migrated CMS data into a new general-purpose PostgreSQL schema and replaced the headless CMS with custom admin apps.",
+      "Made deployments immutable with versioned Docker images in ECR and GitHub Actions rollouts, blocked by Playwright E2E tests on any failure.",
+      "Managed 4 isolated environments (development, testing, staging, production) and cut dev and test infrastructure costs by over 50% with scheduled shutdowns.",
+      "Cut API response times by 80% with Redis caching, keeping every endpoint under 1 second under concurrent load.",
+    ],
+    github: "",
+    visit: "https://postcard.travel",
+    blog: "/blogs/scaling-postcard-2-0-ecs-fargate",
+  },
+  // Exmedco
+  {
+    id: "exmedco",
+    name: "Exmedco",
+    description:
+      "A corporate website for a Mumbai-based pharmaceutical distribution company that gives manufacturers compliant market access across Asia, Africa and the Middle East.",
+    photo: "/Photos/exmedco.png",
+    date: "2026",
+    status: "Completed",
+    isFreelance: true,
+    stack: [
+      { skill: "Next.js", img: `${DEVICON}/nextjs/nextjs-original.svg` },
+      { skill: "TypeScript", img: `${DEVICON}/typescript/typescript-original.svg` },
+      { skill: "Tailwind CSS", img: "https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" },
+    ],
+    keyPoints: [
+      "Built a responsive B2B site presenting distribution services, global reach and partnership enquiries.",
+      "Designed service and market sections for retail, pharmacy and logistics channels.",
+      "Optimized for performance and SEO with Next.js rendering and image optimization.",
+    ],
+    github: "",
+    visit: "https://www.exmedco.com/",
+  },
   //Live Polling System
   {
     id: "live-polling-system",
@@ -55,7 +117,7 @@ const projectArray: Project[] = [
       },
       {
         skill: "AWS",
-        img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+        img: "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
       },
       {
         skill: "Nginx",
@@ -252,7 +314,7 @@ const projectArray: Project[] = [
       },
       {
         skill: "AWS",
-        img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+        img: "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
       },
     ],
     keyPoints: [
@@ -542,9 +604,31 @@ const projectArray: Project[] = [
       "Focused on storytelling-driven design to highlight Mumbai culture, history, and local experiences.",
     ],
     github: "",
-    visit: "https://bethelocal.vercel.app",
+    visit: "https://bethelocaltours.vercel.app",
     youtube: "",
   },
 ];
+
+// Strongest, most relevant work first; anything not listed keeps its original order.
+const FEATURED_ORDER = [
+  "postcard-2",
+  "live-polling-system",
+  "pharmakwik",
+  "iot-agriculture",
+  "fhy-global",
+  "exmedco",
+  "be-the-local",
+  "serverless-todo-app",
+];
+
+const rank = (id: string) => {
+  const i = FEATURED_ORDER.indexOf(id);
+  return i === -1 ? FEATURED_ORDER.length : i;
+};
+
+const projectArray: Project[] = allProjects
+  .map((p, i) => ({ p, i }))
+  .sort((a, b) => rank(a.p.id) - rank(b.p.id) || a.i - b.i)
+  .map(({ p }) => p);
 
 export default projectArray;

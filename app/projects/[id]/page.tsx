@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Youtube,
   Smartphone,
+  BookOpen,
 } from "lucide-react";
 import profileData from "@/lib/data";
 
@@ -97,6 +98,15 @@ export default function ProjectDetail({ params }: { params: { id: string } }) {
                     Visit
                   </Link>
                 )}
+                {project.blog && (
+                  <Link
+                    href={project.blog}
+                    className="flex items-center gap-2 bg-gradient-to-r from-primary to-secondary hover:opacity-90 px-4 py-2 rounded-lg text-xs sm:text-sm text-white transition"
+                  >
+                    <BookOpen size={16} />
+                    Read the case study
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -159,7 +169,7 @@ export default function ProjectDetail({ params }: { params: { id: string } }) {
                   allowFullScreen
                 ></iframe>
               </div>
-            ) : project.visit ? (
+            ) : project.visit && !project.blog ? (
               <div className="relative group w-full h-full min-h-[300px]">
                 <iframe
                   src={project.visit}

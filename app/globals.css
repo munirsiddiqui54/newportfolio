@@ -7,6 +7,16 @@
 :root {
   --primary-color: #ca49b4;
   --secondary-color: #5662ea;
+  /* HSL channels consumed by Tailwind's primary/secondary colours
+     (previously undefined, so text-primary and from-primary rendered nothing) */
+  --primary: 310 55% 54%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 235 78% 63%;
+  --secondary-foreground: 0 0% 100%;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {

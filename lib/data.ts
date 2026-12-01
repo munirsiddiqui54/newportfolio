@@ -8,6 +8,7 @@ export interface Experience {
   icon: string;
   type: string;
   description: string;
+  highlights?: string[];
   skills: string[];
 }
 
@@ -17,10 +18,7 @@ export interface ProfileData {
   bio: string;
   avatar: string;
   resume: string;
-  yearsExperience: string;
-  deployedProjects: string;
-  longBio: string;
-  longBio2: string;
+  about: string[];
   skills: SkillCategory[];
   projects: Project[];
   experience: Experience[];
@@ -30,6 +28,7 @@ export interface ProfileData {
     linkedin: string;
     github: string;
     twitter: string;
+    medium: string;
   };
 }
 
@@ -49,17 +48,15 @@ export interface Extracurricular {
 
 const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
   name: "Munir Siddiqui",
-  title: "SDE | Full Stack | Mobile App | Cloud Native ",
-  bio: "Passionate developer with expertise in building modern web applications and mobile apps. Skilled across the full stack with a diverse tech toolkit including frontend, backend, mobile, and cloud technologies.",
+  title: "Cloud-Native Software Engineer",
+  bio: "I build scalable backend systems and the cloud infrastructure they run on. Most recently, I helped move Postcard 2.0 from a single server to a multi-AZ AWS ECS Fargate platform, with test-gated CI/CD and four isolated environments from development to production.",
   avatar: "/munir.jpg",
-  yearsExperience: "3",
-  deployedProjects: "20",
-  longBio:
-    "I'm a passionate Full-Stack Developer with " +
-    3 +
-    " years of experience in designing, developing, and deploying end-to-end web applications. My expertise spans both front-end and back-end technologies, including: ReactJs, NextJs, NodeJs, React Native, Flutter, AWS. ",
-  longBio2:
-    "Experienced developer with a strong background in building web and mobile applications using React, Next.js, Node.js, React Native, and Flutter. I've worked on 20+ diverse projects — from solo builds to collaborative team efforts — with a focus on creating performant UIs and scalable cloud solutions using AWS.",
+  about: [
+    "I started writing code in 2022 as an IT student in Mumbai, mostly to find out whether I could build something real. That question never really went away. It pulled me from college projects to leading the technical team at GDG PCE, to watching my first app go live on the Play Store, and now to running production infrastructure on AWS.",
+    "Somewhere along the way, I fell in love with the part most people never see. Not just the screen, but everything behind it: the API that stays fast when traffic spikes, the deploy that goes out without anyone holding their breath, the cloud bill that comes in lower than last month. Owning that whole path, from the first line of an API to the server it runs on, is where I learn the most and feel most at home.",
+    "I still approach every problem the way I did on day one: curious, a little stubborn, and unwilling to leave it half-solved. Every system I build teaches me something, and I write those lessons down so the next engineer doesn't have to learn them the hard way.",
+    "If you're building something that needs to grow, I'd love to help build it with you.",
+  ],
   resume:
     "https://drive.google.com/file/d/1Qit7mygOQnVf8qejqP9F0RxKZFosaqiY/view?usp=sharing",
   skills: skillsArray,
@@ -115,8 +112,15 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
       type: "Internship",
       duration: "Jan 2026 - Present",
       description:
-        "Developed and optimized scalable backend APIs with Node.js, Express, and MongoDB, integrating Redis for performance. Deployed containerized applications using Docker and serverless workloads on AWS (ECS, EC2, Lambda). Configured cloud infrastructure using Terraform and automated CI/CD pipelines. Built automated testing suites with Playwright, performance auditing tools, and an ML-based recommendation engine.",
-      skills: ["Node.js", "Express.js", "MongoDB", "AWS", "Docker", "Terraform", "Redis", "Playwright"],
+        "Working on Postcard 2.0 across architecture, infrastructure and delivery: moving it from a single server to a multi-AZ AWS platform and running it across four environments.",
+      highlights: [
+        "Re-architected Postcard 2.0 from a single server into a decoupled three-tier platform on AWS ECS Fargate, ALB and RDS PostgreSQL across 2 Availability Zones",
+        "Managed 4 isolated environments (development, testing, staging, production) and cut dev and test infrastructure costs by over 50% with scheduled shutdowns via EventBridge and Lambda",
+        "Built immutable deployments with Docker, ECR and GitHub Actions, with Playwright E2E tests blocking any failing release",
+        "Cut API response times by 80% with Redis caching after load testing with Autocannon and Locust, keeping every endpoint under 1 second",
+        "Built an AI development workflow in Claude Code with specialist subagents and MCP integrations (Figma, Jira, Playwright, Notion)",
+      ],
+      skills: ["AWS ECS", "Terraform", "Docker", "GitHub Actions", "PostgreSQL", "Redis", "Playwright", "Claude Code"],
     },
     {
       company: "Heizen (Gamma Opengig Work Pvt. Ltd.)",
@@ -125,17 +129,14 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
       type: "Remote Internship",
       duration: "Jul 2025 - Oct 2025",
       description:
-        "Developed and maintained full-stack web and mobile applications using Next.js, Express.js, and Expo React Native, ensuring seamless cross-platform performance across Android and iOS. Deployed applications to the Google Play Store and Apple App Store with OTA updates via Expo, containerized services using Docker, and configured GCP VM instances and Cloud Storage buckets following cloud-native best practices.",
-      skills: [
-        "Next.js",
-        "Express.js",
-        "React Native",
-        "Expo",
-        "Docker",
-        "GCP",
-        "Cloud Storage",
-        "CI/CD",
+        "Built and shipped cross-platform web and mobile products, from admin tooling to Play Store releases.",
+      highlights: [
+        "Shipped StepUp Pro Trainee and Trainer apps across Android, iOS and Web with Expo React Native, Next.js and Express.js, automating releases and OTA updates with EAS",
+        "Built admin and super-admin dashboards with role-based access control for internal teams",
+        "Brought every page to a 95+ Lighthouse performance score by fixing rendering and loading bottlenecks",
+        "Containerized backend services with Docker and deployed them on GCP VMs",
       ],
+      skills: ["Next.js", "Express.js", "React Native", "Expo EAS", "Docker", "GCP", "Lighthouse"],
     },
     {
       company: "TCiA Global",
@@ -157,16 +158,16 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
         "Contributing to the development of a seamless cross-platform mobile app by developing and optimizing UI/UX and integrating state management with React Native.",
       skills: ["React Native", "Expo", "Tailwind CSS", "Jotai"],
     },
-    {
-      company: "Dev N Brand",
-      icon: "/Photos/Company/devnbrand.png",
-      position: "Web Developer",
-      type: "Remote Internship",
-      duration: "Nov 2024 - Dec 2024",
-      description:
-        "Collaborated in building a dynamic, responsive Next.js-based portfolio platform, optimizing UI and user experience for professionals across various industries.",
-      skills: ["ReactJs", "NodeJs", "NextJs", "TypeScript", "Bootstrap"],
-    },
+    // {
+    //   company: "Dev N Brand",
+    //   icon: "/Photos/Company/devnbrand.png",
+    //   position: "Web Developer",
+    //   type: "Remote Internship",
+    //   duration: "Nov 2024 - Dec 2024",
+    //   description:
+    //     "Collaborated in building a dynamic, responsive Next.js-based portfolio platform, optimizing UI and user experience for professionals across various industries.",
+    //   skills: ["ReactJs", "NodeJs", "NextJs", "TypeScript", "Bootstrap"],
+    // },
   ],
   contact: {
     phone: "+91 969 947 3589",
@@ -174,6 +175,7 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
     linkedin: "https://linkedin.com/in/munirsiddiqui54",
     github: "https://github.com/munirsiddiqui54",
     twitter: "https://x.com/M1077412",
+    medium: "https://medium.com/@munirsiddiqui004",
   },
 };
 

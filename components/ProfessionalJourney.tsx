@@ -7,7 +7,7 @@ const ProfessionalJourney = () => {
   return (
     <div>
       <h3 className="text-lg md:text-xl font-bold my-4 md:my-6 flex items-center gap-2">
-        <Briefcase className="text-primary" size={18} />
+        <Briefcase className="text-gray-200" size={18} />
         Professional Journey
       </h3>
       <div className="space-y-4 md:space-y-6">
@@ -36,7 +36,7 @@ const ProfessionalJourney = () => {
                     {exp.position}
                   </h4>
                   <div className="flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-1 mt-0.5 md:mt-1">
-                    <span className="text-primary text-sm md:text-base">
+                    <span className="text-gray-200 text-sm md:text-base">
                       {exp.company}
                     </span>
                     {exp.type && (
@@ -55,6 +55,14 @@ const ProfessionalJourney = () => {
               <p className="text-gray-300 text-xs md:text-sm mb-2 md:mb-3">
                 {exp.description}
               </p>
+
+              {exp.highlights && exp.highlights.length > 0 && (
+                <ul className="list-disc pl-4 space-y-1.5 text-gray-300 text-xs md:text-sm mb-3">
+                  {exp.highlights.map((h, i) => (
+                    <li key={i}>{h}</li>
+                  ))}
+                </ul>
+              )}
 
               <div className="flex flex-wrap gap-1.5 md:gap-2">
                 {exp.skills.map((skill, i) => (

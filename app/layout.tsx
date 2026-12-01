@@ -10,8 +10,30 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "Munir Siddiqui - Portfolio",
-  description: "Munir Siddiqui - Developer Portfolio",
+  metadataBase: new URL("https://munir.is-a.dev"),
+  title: "Munir Siddiqui | Cloud-Native Software Engineer",
+  description:
+    "Cloud-native software engineer building scalable backend systems on AWS with Node.js, Next.js, Docker and CI/CD. Projects, experience and engineering write-ups.",
+  keywords: [
+    "Munir Siddiqui",
+    "Software Engineer",
+    "Cloud-Native",
+    "AWS",
+    "ECS Fargate",
+    "Node.js",
+    "Next.js",
+    "DevOps",
+    "Portfolio",
+  ],
+  openGraph: {
+    title: "Munir Siddiqui | Cloud-Native Software Engineer",
+    description:
+      "Scalable backend systems, AWS infrastructure and production deployments. Projects, experience and engineering write-ups.",
+    url: "https://munir.is-a.dev",
+    siteName: "Munir Siddiqui",
+    images: ["/munir.jpg"],
+    type: "website",
+  },
   icons: {
     icon: "/icon.png", // Path from /public
   },

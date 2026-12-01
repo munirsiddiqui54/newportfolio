@@ -14,7 +14,7 @@ const ExtraXurricular = () => {
   return (
     <div>
       <h3 className="text-lg md:text-xl font-bold my-4 md:my-6 flex items-center gap-2">
-        <Handshake className="text-primary" size={18} />
+        <Handshake className="text-gray-200" size={18} />
         Extra Curricular
       </h3>
       <div className="space-y-4 md:space-y-6">
@@ -43,7 +43,7 @@ const ExtraXurricular = () => {
                     {activity.position}
                   </h4>
                   <div className="flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-1 mt-0.5 md:mt-1">
-                    <span className="text-primary text-sm md:text-base">
+                    <span className="text-gray-200 text-sm md:text-base">
                       {activity.organization}
                     </span>
                     {activity.type && (
@@ -70,7 +70,7 @@ const ExtraXurricular = () => {
                       key={i}
                       href={link.url}
                       target="_blank"
-                      className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition"
+                      className="flex items-center gap-1 text-xs text-gray-300 hover:text-white transition"
                     >
                       {link.text}{" "}
                       <ExternalLink size={10} className="md:w-3 md:h-3" />

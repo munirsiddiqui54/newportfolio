@@ -18,7 +18,7 @@ export default function ClientLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="text-center text-sm text-white/70 py-4">
-        Last Updated Feb 2025, &#169; Munir Siddiqui
+        &#169; {new Date().getFullYear()} Munir Siddiqui
       </footer>
     </>
   );

@@ -1,7 +1,5 @@
-import ExtraXurricular from "@/components/ExtraXurricular";
+// import ExtraXurricular from "@/components/ExtraXurricular";
 import ProfessionalJourney from "@/components/ProfessionalJourney";
-import profileData from "@/lib/data";
-import { Briefcase, Users } from "lucide-react";
 
 export default function Experience() {
   return (
@@ -11,9 +9,9 @@ export default function Experience() {
       </h1>
       <p className="text-gray-400 mb-10">My professional journey and roles</p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="max-w-4xl">
         <ProfessionalJourney />
-        <ExtraXurricular />
+        {/* <ExtraXurricular /> */}
       </div>
     </div>
   );

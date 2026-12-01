@@ -75,7 +75,7 @@ function SkillCard({ skill }: { skill: Skill }) {
   return (
     <div
       style={{ borderRadius: 5 }}
-      className="bg-[#262626] rounded-lg p-2 md:p-6 flex items-center gap-4 transition-all duration-300 hover:bg-[#464646] hover:shadow-lg hover:shadow-purple-900/20"
+      className="bg-[#262626] rounded-lg p-2 md:p-6 flex items-center gap-4 transition-all duration-300 hover:bg-[#464646] hover:shadow-lg hover:shadow-black/40"
     >
       <div className="w-8 h-8 md:w-10 md:h-10 relative flex-shrink-0">
         <Image

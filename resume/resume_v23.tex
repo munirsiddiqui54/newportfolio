@@ -1,0 +1,217 @@
+%-------------------------
+% ATS-Friendly Resume (v23)
+% Author: Munir Siddiqui
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{geometry}
+
+\geometry{paperwidth=8.8in, paperheight=12.4in, left=0.7in, right=0.75in, top=0.75in, bottom=0.75in}
+\input{glyphtounicode}
+
+%----------FONT OPTIONS----------
+\usepackage[default]{sourcesanspro}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.05in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections: left aligned, small caps, rule underneath
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\bfseries\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-2pt}]
+\titlespacing*{\section}{0pt}{15pt}{6pt}
+
+% Make the generated PDF machine readable / ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProject}[1]{
+    \item
+    \noindent
+    \textbf{#1}
+}
+
+\newcommand{\link}[2]{\href{#1}{\underline{\textcolor{blue}{#2}}}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+
+\begin{document}
+
+%----------HEADING----------
+% Plain text contact line (no icon glyphs) so ATS parsers read it cleanly
+\begin{center}
+    \textbf{\Huge \scshape Munir Siddiqui} \\ \vspace{3pt}
+    \small Mumbai, India $|$ +91 9699473589 $|$
+    \href{mailto:munirsiddiqui004@gmail.com}{munirsiddiqui004@gmail.com} \\ \vspace{1pt}
+    \link{https://linkedin.com/in/munirsiddiqui54}{linkedin.com/in/munirsiddiqui54} $|$
+    \link{https://munir.is-a.dev/}{munir.is-a.dev} $|$
+    \link{https://medium.com/@munirsiddiqui004}{medium.com/@munirsiddiqui004} $|$
+    \link{https://github.com/munirsiddiqui54}{github.com/munirsiddiqui54}
+\end{center}
+
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{
+Cloud-Native Software Engineer with hands-on experience designing scalable backend systems, cloud infrastructure, and cross-platform applications using \textbf{Node.js}, \textbf{Next.js}, \textbf{React Native}, and \textbf{AWS}. Experienced in \textbf{Docker}, \textbf{CI/CD}, and  \textbf{automated testing}, with a track record of taking features from development to production across multiple environments.
+}
+
+%-----------EXPERIENCE-----------
+\section{Professional Experience}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Software Development Engineer Intern}{Jan 2026 -- Present}
+{DigiplusIT}{}
+
+\resumeItemListStart
+
+\resumeItem{Resolved slow Auto Scaling and security risks of a single server hosting both APIs and a headless CMS by re-architecting \link{https://postcard.travel}{Postcard 2.0} into a decoupled three-tier platform on \textbf{AWS ECS Fargate}, \textbf{ALB}, and \textbf{RDS PostgreSQL} across \textbf{2 Availability Zones}, making the backend stateless and horizontally scalable (\link{https://medium.com/@munirsiddiqui004/how-we-scaled-postcard-2-0-from-a-single-server-to-multi-az-aws-ecs-fargate-85ac7ea828ce}{Learn more})}
+
+\resumeItem{Managed 4 isolated environments (\textbf{development}, \textbf{testing}, \textbf{staging}, \textbf{production}) for both application code and infrastructure (\textbf{Route 53}, \textbf{CloudFront}, \textbf{S3}, \textbf{ECS/ECR}, \textbf{Amplify}), and cut development and testing infrastructure costs by over 50\% by automating off-hours shutdown with \textbf{EventBridge Scheduler} and \textbf{Lambda}}
+
+\resumeItem{Secured a multi-AZ \textbf{VPC} with public/private subnets and chained \textbf{security groups}, so only the ALB is internet-facing, ECS accepts traffic only from the ALB, and PostgreSQL only from ECS}
+
+\resumeItem{Removed the headless CMS dependency by migrating tightly coupled CMS data into a new general-purpose \textbf{PostgreSQL} schema, building a backend abstraction layer between the old and new data models to enable custom standalone admin apps}
+
+\resumeItem{Replaced in-place server updates with immutable deployments by containerizing apps with \textbf{Docker}, versioning images in \textbf{ECR}, and automating ECS rollouts via \textbf{GitHub Actions}, with \textbf{Playwright} E2E tests blocking any failing release}
+
+\resumeItem{Reduced feature-delivery context switching by building an AI development workflow in \textbf{Claude Code} with 4 specialist \textbf{subagents} and \textbf{MCP} integrations (Figma, Jira, Playwright, Notion) across a \textbf{Turborepo} monorepo, keeping every change behind developer review}
+
+\resumeItem{Found API bottlenecks through incremental-concurrency load tests with \textbf{Autocannon} and \textbf{Locust}, then added \textbf{Redis} caching and flattened tables, cutting API response times by 80\% and keeping every endpoint under 1 second}
+
+
+\resumeItemListEnd
+
+
+\resumeSubheading
+{Software Development Engineer Intern}{Jul 2025 -- Oct 2025}
+{Heizen (Gamma Opengig Work Pvt. Ltd.)}{}
+
+\resumeItemListStart
+
+\resumeItem{Shipped \link{https://play.google.com/store/apps/details?id=in.stepuppro.trainee}{StepUp Pro -- Trainee} and \link{https://play.google.com/store/apps/details?id=in.stepuppro.trainer}{StepUp Pro -- Trainer} across Android, iOS, and Web using \textbf{Expo React Native}, \textbf{Next.js}, and \textbf{Express.js}, automating builds, OTA updates, and store releases with \textbf{EAS CI/CD}}
+
+\resumeItem{Built \textbf{admin and super-admin dashboards} with \textbf{role-based access control} so internal teams could manage users, content, and workflows themselves, and containerized backend services with \textbf{Docker} on \textbf{GCP} VMs for consistent deployments}
+
+\resumeItem{Improved web performance by auditing every route with \textbf{Google Lighthouse} (\textbf{LCP, CLS, FCP, TBT}) and fixing rendering and loading bottlenecks, bringing every page to a 95+ performance score}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+
+\resumeSubHeadingListStart
+
+\resumeProject{\link{https://postcard.travel}{Postcard 2.0}}
+\begin{itemize}
+    \item \small Built and shipped a production platform end to end across 4 apps (public website, editorial admin dashboard, REST API, and E2E test suite) in a \textbf{Turborepo} monorepo using \textbf{Next.js}, \textbf{Express}, \textbf{Prisma}, and \textbf{PostgreSQL}
+    \item \small Owned features from Figma design to API, admin tooling, and automated tests, releasing each through a test-gated \textbf{CI/CD} pipeline to a multi-AZ \textbf{AWS} deployment
+\end{itemize}
+
+\resumeProject{\link{http://54.91.83.214/}{Live Polling System}}
+\begin{itemize}
+    \item \small Built a real-time polling and chat platform using \textbf{React.js}, \textbf{Node.js}, and \textbf{Socket.io}, deployed with \textbf{Docker Compose} on \textbf{AWS EC2} behind an \textbf{Nginx} reverse proxy
+\end{itemize}
+
+\resumeProject{\link{https://hub.docker.com/r/munirdigiplus/performance-monitor}{Automated Web Performance Auditing Tool}}
+\begin{itemize}
+    \item \small Built a Dockerized tool that crawls a site's sitemap, runs \textbf{Google Lighthouse} on every route, and produces a consolidated HTML report of \textbf{LCP, CLS, FCP, TBT,} and \textbf{Speed Index}
+\end{itemize}
+
+\resumeProject{Freelance Projects}
+\begin{itemize}
+    \item \small Delivered 5+ freelance projects, including production B2B pharmaceutical and business platforms built with \textbf{Next.js} and \textbf{Node.js}:
+    \link{https://pharmakwik.com}{pharmakwik.com},
+    \link{https://www.exmedco.com/}{exmedco.com},
+    \link{https://fhyglobal.vercel.app}{fhyglobal.com},
+    \link{https://bethelocaltours.vercel.app}{bethelocaltours.vercel.app},
+    \link{https://spainovapharma.vercel.app}{spainovapharma.vercel.app}
+\end{itemize}
+
+\resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+
+\textbf{Languages}{: TypeScript, JavaScript, Python, Java, SQL} \\
+
+\textbf{Cloud \& Infrastructure}{: AWS (ECS Fargate, ECR, EC2, ALB, RDS, VPC, IAM, Lambda, EventBridge, S3, CloudFront, Route 53, Amplify, Auto Scaling), Terraform, Docker, Nginx, GCP} \\
+
+\textbf{Backend \& Databases}{: Node.js, Express.js, REST APIs, Prisma, PostgreSQL, MongoDB, Redis, Socket.io} \\
+
+\textbf{CI/CD \& Testing}{: GitHub Actions, EAS, Playwright, Load Testing (Autocannon, Locust), Google Lighthouse} \\
+
+\textbf{Frontend \& Mobile}{: React.js, Next.js, Zustand, TanStack Query, Redux, Tailwind CSS, React Native, Expo} \\
+
+\textbf{AI \& Developer Tools}{: Claude Code, MCP (Model Context Protocol), Turborepo, Git} \\
+
+}}
+\end{itemize}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Pillai College of Engineering}{Panvel, Navi Mumbai}
+      {B.Tech in Information Technology}{2022 -- 2026}
+  \resumeSubHeadingListEnd
+
+
+\end{document}

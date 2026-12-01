@@ -1,0 +1,277 @@
+%-------------------------
+% ATS-Friendly Resume
+% Author: Munir Siddiqui
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{geometry}
+
+% Use Legal size (8.5in x 14in) - more vertical space
+\geometry{paperwidth=8.8in, paperheight=12.4in, left=0.7in, right=0.75in, top=0.75in, bottom=0.75in}
+\input{glyphtounicode}
+
+%----------FONT OPTIONS----------
+\usepackage[default]{sourcesanspro}
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.05in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\definecolor{techgray}{gray}{0.3} % 0 = black, 1 = white
+% Sections formatting - left aligned with horizontal line after title
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\bfseries\raggedright\large  % Left-aligned, small caps, large font
+}{}{0em}{}[\color{black}\titlerule \vspace{-2pt}]  % Divider after title
+
+% Section spacing
+\titlespacing*{\section}{0pt}{15pt}{6pt}
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+% Project heading: project name (dark) - tech stack (light)
+% Project heading: project name only
+\newcommand{\resumeProject}[2]{
+    \item
+    \noindent
+    \textbf{#1} % Only the project name (no tech stack)
+}
+
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Munir Siddiqui} \\ \vspace{1pt}
+     \small Mumbai, India $|$
+     \textcolor{blue}{\faPhone} +91 9699473589 $|$ 
+      \textcolor{blue}{\faEnvelope} munirsiddiqui004@gmail.com $|$ 
+       \href{https://linkedin.com/in/munirsiddiqui54}{\textcolor{blue}{\faLinkedin} linkedin.com/in/munirsiddiqui54} $|$
+     \href{https://munir.is-a.dev/}{\textcolor{blue}{\faGlobe} munir.is-a.dev}
+\end{center}
+
+
+%-----------SUMMARY-----------
+% \section{Summary}
+% \small{
+% Software Engineer experienced in designing, developing and deploying scalable web and mobile applications, with hands-on expertise in API-driven architectures, real-time communication, and backend services built for performance and reliability.
+% }
+\section{Summary}
+\small{
+Cloud-Native Software Engineer with experience building scalable backend systems, cloud infrastructure, and cross-platform applications using Node.js, React.js, Next.js, and AWS. Skilled in Docker, CI/CD, performance optimization, automated testing, and production-grade deployment workflows.
+}
+%-----------EXPERIENCE-----------
+\section{Professional Experience}
+
+\resumeSubHeadingListStart
+\resumeSubheading
+{Software Development Engineer Intern}{Jan 2026 -- Present}
+{DigiplusIT \href{https://www.linkedin.com/company/digiplusit}{\textcolor{blue}{\faLinkedin}}}{}
+
+\resumeItemListStart
+
+\resumeItem{Developed and optimized scalable backend APIs using \textbf{Node.js}, \textbf{Express.js}, and \textbf{MongoDB}, improving request handling and overall system performance}
+
+\resumeItem{Containerized applications using \textbf{Docker} and deployed scalable workloads on \textbf{AWS ECS Fargate}, \textbf{EC2}, \textbf{Load Balancer}, and \textbf{Auto Scaling Groups}; built serverless backend services on \textbf{AWS Lambda} using \textbf{serverless-http Express}}
+
+\resumeItem{Configured cloud infrastructure and delivery pipelines using \textbf{Route53}, \textbf{CloudFront}, \textbf{Amplify}, \textbf{Terraform}, and automated \textbf{CI/CD workflows}}
+
+\resumeItem{Implemented \textbf{Redis caching} and performed API optimization to reduce latency and improve throughput under concurrent traffic loads}
+
+\resumeItem{Performed load and stress testing using \textbf{Autocannon} and \textbf{Locust} with incremental concurrency simulations for scalability analysis}
+
+\resumeItem{Developed automated testing pipelines using \textbf{Playwright} and \textbf{Playwright MCP Server} for end-to-end workflow and URL validation testing}
+
+\resumeItem{Built automation tools for \textbf{MongoDB backup/restore}, sitemap crawling, and \textbf{Lighthouse}-based performance auditing with HTML reports for \textbf{LCP, CLS, FCP, TBT,} and \textbf{Speed Index}}
+
+\resumeItem{Developed an \textbf{ML-based recommendation engine} for personalized postcard suggestions based on user interaction and relevance data}
+
+\resumeItem{Replicated production infrastructure into a dedicated staging/testing environment for safe deployment validation and performance benchmarking}
+
+\resumeItemListEnd
+
+
+\resumeSubheading
+{Software Development Engineer Intern}{Jul 2025 -- Oct 2025}
+{Heizen (Gamma Opengig Work Pvt. Ltd.) \href{https://www.linkedin.com/company/heizenofficial}{\textcolor{blue}{\faLinkedin}}}{}
+
+\resumeItemListStart
+
+\resumeItem{Engineered and shipped full-stack applications using \textbf{Next.js, Express.js, and Expo React Native}, delivering cross-platform experiences across \textbf{Android, iOS, and Web}}
+
+\resumeItem{Built and maintained \textbf{admin and super-admin dashboards} with role-based access, enabling internal teams to manage users, content, and workflows efficiently}
+
+\resumeItem{\textbf{Containerized backend services using Docker} and deployed applications on \textbf{GCP VM instances}, improving deployment consistency and operational scalability}
+
+\resumeItem{Successfully launched and maintained production mobile applications:
+\href{https://play.google.com/store/apps/details?id=in.stepuppro.trainee}{\underline{\textcolor{blue}{StepUp Pro – Trainee}}} and
+\href{https://play.google.com/store/apps/details?id=in.stepuppro.trainer}{\underline{\textcolor{blue}{StepUp Pro – Trainer}}},
+including continuous feature updates and production fixes}
+
+\resumeItem{Managed end-to-end mobile deployment workflows using \textbf{EAS CI/CD}, OTA updates, automated builds, and release pipelines for Play Store and App Store deployments}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+%-----------PROJECTS-----------
+\section{Projects}
+\small{
+For a detailed showcase of my projects and contributions, please visit my
+\href{https://munir.is-a.dev}{\underline{\textcolor{blue}{Portfolio}}}.
+}
+
+\resumeSubHeadingListStart
+
+\resumeProject
+{Live Polling System \href{http://54.91.83.214/}{\textcolor{blue}{\faExternalLink*}}}{}
+\begin{itemize}
+    \item Built a real-time polling and chat platform using \textbf{React.js}, \textbf{Node.js}, \textbf{Express.js}, and \textbf{Socket.io}, enabling low-latency live voting and messaging
+    \item Containerized services using \textbf{Docker} and deployed on \textbf{AWS EC2} with \textbf{Nginx} reverse proxy and multi-container orchestration via \textbf{Docker Compose}
+\end{itemize}
+
+\resumeProject
+{Automated Web Performance Auditing Tool \href{https://hub.docker.com/r/munirdigiplus/performance-monitor}{\textcolor{blue}{\faExternalLink*}}}{}
+\begin{itemize}
+    \item Built an automated performance auditing system that parsed website sitemaps, crawled dynamic routes, and executed \textbf{Google Lighthouse} analysis across all pages
+    \item Generated consolidated HTML performance reports for metrics including \textbf{LCP, CLS, FCP, TBT,} and \textbf{Speed Index} to identify rendering and loading bottlenecks
+\end{itemize}
+
+\resumeProject
+{Freelance Projects}{}
+\begin{itemize}
+    \item Delivered production-grade B2B pharmaceutical and business platforms including 
+    \href{https://pharmakwik.com}{\underline{\textcolor{blue}{pharmakwik.com}} \textcolor{blue}{\faExternalLink*}},
+    \href{https://fhyglobal.vercel.app}{\underline{\textcolor{blue}{fhyglobal.com}} \textcolor{blue}{\faExternalLink*}},
+    and
+    \href{https://bethelocal.vercel.app}{\underline{\textcolor{blue}{bethelocaltoursandtravels.com}} \textcolor{blue}{\faExternalLink*}}
+    using \textbf{Next.js}, \textbf{Node.js}, and modern full-stack web technologies
+\end{itemize}
+
+\resumeSubHeadingListEnd
+
+% %-----------TECHNICAL SKILLS-----------
+% \section{Technical Skills}
+%  \begin{itemize}[leftmargin=0.15in, label={}]
+%     \small{\item{
+%      \textbf{Programming Languages}{: Java, Python, JavaScript, TypeScript, Kotlin} \\
+%      \textbf{Frontend}{: React.js, Next.js, Redux, Jotai, Axios, Responsive Design, UI/UX Optimization} \\
+%      \textbf{Backend}{: Node.js, Express.js, REST API, GraphQL, Microservices, Flask} \\
+%      \textbf{Mobile Development}{: React Native, Expo, Kotlin/Java (Android), Cross-Platform Development} \\
+%      \textbf{Cloud \& DevOps}{: AWS, GCP, Docker, Git, Github, Google Play Console, App Store Connect, EAS Cloud based CI/CD} \\
+%     }}
+%  \end{itemize}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+
+\textbf{Programming Languages}{: Java, Python, JavaScript, TypeScript} \\
+
+\textbf{Frontend \& Mobile}{: React.js, Next.js, Redux, Jotai, Tailwind CSS, React Native, Expo EAS, Kotlin/Java Android} \\
+
+\textbf{Backend \& Database}{: Node.js, Express.js, REST APIs, GraphQL, Flask, Microservices, MongoDB, PostgreSQL, Redis, Firebase} \\
+
+\textbf{Cloud, DevOps \& Testing}{: AWS (ECS, ECR, EC2, S3, Lambda, CloudFront, Amplify, Route53, Auto Scaling), GCP, Docker, Terraform, CI/CD, Nginx, Playwright, Lighthouse, Autocannon, Locust} \\
+
+}}
+\end{itemize}
+ 
+% %-----------COURSES-----------
+% \section{Courses}
+%   \resumeSubHeadingListStart
+
+%     \resumeSubheading
+%       {\href{https://www.coursera.org/account/accomplishments/specialization/RP97KBB288AG}{ Machine Learning Specialization \textcolor{blue}{\faCertificate} }}{Apr 2024 -- June 2024}
+%       {Authorized by DeepLearning.AI and Stanford University}{}
+%       \resumeItemListStart
+%         \resumeItem{Supervised Machine Learning — Linear and logistic regression, gradient descent, classification}
+%         \resumeItem{Advanced Learning Algorithms — Neural networks, decision trees, and ML best practices}
+%         \resumeItem{Unsupervised Learning, Recommenders \& Reinforcement Learning — Clustering, anomaly detection, collaborative and content-based filtering}
+%       \resumeItemListEnd
+
+%   \resumeSubHeadingListEnd
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Pillai College of Engineering}{Panvel, Navi Mumbai}
+      {B. Tech in Information Technology }{2022 -- May 2026}
+  \resumeSubHeadingListEnd
+
+
+\end{document}

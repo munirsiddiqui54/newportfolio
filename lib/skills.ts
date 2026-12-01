@@ -84,12 +84,12 @@ export interface Skill {
             img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
           },
           {
-            skill: "Flask",
-            img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg",
+            skill: "Prisma",
+            img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
           },
           {
-            skill: "GraphQL",
-            img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg",
+            skill: "Flask",
+            img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg",
           },
         ],
       },
@@ -139,7 +139,7 @@ export interface Skill {
       },
       {
         category: "deployment",
-        domain: "DEPLOYMENT & TOOLS",
+        domain: "CLOUD, DEVOPS & TOOLS",
         skills: [
           {
             skill: "Git",
@@ -147,15 +147,11 @@ export interface Skill {
           },
           {
             skill: "AWS",
-            img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+            img: "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
           },
           {
             skill: "Docker",
             img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-          },
-          {
-            skill: "Firebase",
-            img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
           },
           {
             skill: "Postman",
@@ -178,8 +174,30 @@ export interface Skill {
             img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
           },
           {
+            skill: "GitHub Actions",
+            img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg",
+          },
+          {
             skill: "Playwright",
             img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg",
+          },
+        ],
+      },
+      {
+        category: "ai",
+        domain: "AI & DEV TOOLING",
+        skills: [
+          {
+            skill: "Claude Code",
+            img: "https://cdn.simpleicons.org/claude",
+          },
+          {
+            skill: "MCP",
+            img: "https://cdn.simpleicons.org/modelcontextprotocol/white",
+          },
+          {
+            skill: "Turborepo",
+            img: "https://cdn.simpleicons.org/turborepo",
           },
         ],
       },

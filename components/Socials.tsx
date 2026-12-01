@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, Linkedin, Github, Twitter, Phone } from "lucide-react";
+import { Mail, Linkedin, Github, Phone, PenLine } from "lucide-react";
 import profileData from "@/lib/data";
 
 const Socials = () => {
@@ -29,6 +29,12 @@ const Socials = () => {
         title="GitHub"
         href={profileData.contact.github}
         subtitle="Check out my repositories"
+      />
+      <ContactLink
+        icon={<PenLine size={20} />}
+        title="Medium"
+        href={profileData.contact.medium}
+        subtitle="Read my engineering write-ups"
       />
     </div>
   );

@@ -1,56 +1,93 @@
 import Link from "next/link";
 import Image from "next/image";
 import profileData from "@/lib/data";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { getAllBlogs } from "@/lib/blogs";
+import { ArrowRight, FileText, Github, Linkedin, PenLine } from "lucide-react";
 import About from "@/components/About";
+import BlogCard from "@/components/BlogCard";
+import ProjectCard from "@/components/project-card";
+
+const CORE_STACK = ["AWS", "Node.js", "Next.js", "Docker", "PostgreSQL"];
 
 export default function Home() {
+  const blogs = getAllBlogs();
+  const featured = profileData.projects.slice(0, 4);
+
   return (
     <div className="container mx-auto sm:px-6 pt-10 md:pt-24">
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10">
-        <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-60 md:h-60 relative rounded-full overflow-hidden border-4 border-white/10">
+      {/* ---------- Hero ---------- */}
+      <section className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10">
+        <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-60 md:h-60 relative rounded-full overflow-hidden border-4 border-white/10 shrink-0">
           <Image
             src={profileData.avatar || "/placeholder.svg"}
             alt={profileData.name}
             fill
+            priority
             className="object-cover"
           />
         </div>
 
         <div className="flex-1 text-center md:text-left">
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-2 md:mb-4">
-            Hi, I'm <span className="gradient-text">{profileData.name}</span>
+            Hi, I&apos;m <span className="gradient-text">{profileData.name}</span>
           </h1>
-          <h2 className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-3 md:mb-6">
+          <h2 className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-3">
             {profileData.title}
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto md:mx-0 mb-5 md:mb-8 text-sm sm:text-base">
+          <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-4 md:mb-6">
+            {CORE_STACK.map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-0.5 rounded-full border border-white/10 bg-white/5 text-xs text-gray-300"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+          <p className="text-gray-400 max-w-2xl mx-auto md:mx-0 mb-5 md:mb-8 text-sm sm:text-base leading-relaxed">
             {profileData.bio}
           </p>
 
-          <div className="flex flex-wrap justify-center md:justify-start gap-3 md:gap-4">
-            <Link
-              href="/contact"
-              style={{ borderRadius: 10 }}
-              className="px-4 sm:px-5 py-2 sm:py-2.5 border-gray-700 rounded-full border border-transparent bg-gradient-to-r from-primary to-secondary text-white text-sm sm:text-base font-medium hover:opacity-90 transition"
-            >
-              Contact Me
-            </Link>
+          <div className="flex flex-wrap justify-center md:justify-start items-center gap-3 md:gap-4">
             <Link
               href={profileData.resume}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ borderRadius: 10 }}
-              className="px-4 sm:px-5 py-2 sm:py-2.5 bg-gradient-to-r from-[#ca49b4] to-[#5662ea] text-white text-sm sm:text-base font-medium transition hover:opacity-90 flex items-center gap-1 sm:gap-2"
+              className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-[10px] bg-gradient-to-r from-primary to-secondary text-white text-sm sm:text-base font-medium transition hover:opacity-90 flex items-center gap-2"
             >
-              Check out Resume{" "}
-              <ExternalLink size={14} className="sm:w-4 sm:h-4" />
+              <FileText size={16} /> View Resume
             </Link>
+            <Link
+              href="/contact"
+              className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-[10px] border border-white/20 text-white text-sm sm:text-base font-medium hover:bg-white/10 transition"
+            >
+              Contact Me
+            </Link>
+            <div className="flex items-center gap-2">
+              {[
+                { href: profileData.contact.github, label: "GitHub", Icon: Github },
+                { href: profileData.contact.linkedin, label: "LinkedIn", Icon: Linkedin },
+                { href: profileData.contact.medium, label: "Medium", Icon: PenLine },
+              ].map(({ href, label, Icon }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-300 hover:text-white transition"
+                >
+                  <Icon size={18} />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="mt-12 md:mt-20">
+      {/* ---------- Featured projects ---------- */}
+      <section className="mt-12 md:mt-20">
         <div className="flex justify-between items-center mb-5 md:mb-8">
           <h2 className="text-xl sm:text-2xl font-bold">
             Featured <span className="gradient-text">Projects</span>
@@ -64,50 +101,35 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
-          {profileData.projects.slice(0, 4).map((project) => (
-            <Link
-              key={project.id}
-              href={`/projects/${project.id}`}
-              className="card-bg hover:brightness-125 hover:scale-105 transition rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 flex flex-col"
-            >
-              <div className="relative h-20 md:h-32 sm:h-40 md:h-48 w-full brightness-90">
-                <Image
-                  src={project.photo || "/placeholder.svg"}
-                  alt={project.name}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="p-3 sm:p-4 md:p-6 flex flex-col flex-1">
-                <div className="flex justify-between items-center mb-2 md:mb-4">
-                  <span className="text-green-400 text-xs sm:text-sm font-medium">
-                    {project.status}
-                  </span>
-                  <span className="hidden md:inline text-gray-400 text-xs sm:text-sm">
-                    {project.date}
-                  </span>
-                </div>
-
-                <h3 className="text-base sm:text-lg md:text-xl font-bold mb-1 md:mb-2">
-                  {project.name}
-                </h3>
-                <p className="text-gray-300 text-xs sm:text-sm line-clamp-1 md:line-clamp-2 flex-1">
-                  {project.description}
-                </p>
-
-                <div className="mt-2 md:mt-4 flex justify-end">
-                  <span className="text-primary text-xs sm:text-sm font-medium flex items-center gap-1 hover:underline">
-                    Learn More{" "}
-                    <ArrowRight size={12} className="sm:w-4 sm:h-4" />
-                  </span>
-                </div>
-              </div>
-            </Link>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {featured.map((project) => (
+            <ProjectCard key={project.id} project={project} compact />
           ))}
         </div>
-      </div>
+      </section>
+
+      {/* ---------- Writing ---------- */}
+      {blogs.length > 0 && (
+        <section className="mt-12 md:mt-20">
+          <div className="flex justify-between items-center mb-5 md:mb-8">
+            <h2 className="text-xl sm:text-2xl font-bold">
+              Latest <span className="gradient-text">Writing</span>
+            </h2>
+            <Link
+              href="/blogs"
+              className="flex items-center gap-1 sm:gap-2 text-gray-300 hover:text-white transition-colors text-sm sm:text-base"
+            >
+              All posts
+              <ArrowRight size={14} className="sm:w-4 sm:h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {blogs.slice(0, 2).map((blog) => (
+              <BlogCard key={blog.slug} blog={blog} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <About />
     </div>

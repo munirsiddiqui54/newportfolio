@@ -1,81 +1,25 @@
 import React from "react";
 import Link from "next/link";
 import profileData from "@/lib/data";
-import {
-  ArrowRight,
-  Mail,
-  Phone,
-  Linkedin,
-  MessageSquare,
-  Github,
-} from "lucide-react";
-
-import { Briefcase, Calendar } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import ProfessionalJourney from "./ProfessionalJourney";
-import ExtraXurricular from "./ExtraXurricular";
+// import ExtraXurricular from "./ExtraXurricular";
 import Socials from "./Socials";
 
 const About = () => {
   // Shared components to avoid duplication
   const SkillsCard = () => (
     <div className="card-bg rounded-xl p-4 md:p-8">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8">
-        {/* Left column: Bold statement */}
-        <div>
-          <h2 className="text-3xl md:text-2xl lg:text-3xl font-bold leading-tight mb-3 md:mb-6">
-            <span className="text-white/90">
-              {profileData.yearsExperience} years of
-            </span>
-            <br />
-            <span className="gradient-text">crafting</span> digital
-            <br />
-            solutions since
-            <br />
-            <span className="text-white/90">2022.</span>
-          </h2>
+      <div>
+        <h2 className="text-2xl lg:text-3xl font-bold leading-tight mb-4 md:mb-6">
+          I build things that keep working{" "}
+          <span className="gradient-text">long after launch.</span>
+        </h2>
 
-          <p className="text-gray-300 mt-3 md:mt-6">
-            {profileData.longBio ||
-              `!placeholder:${profileData.name}, a dynamic second-year software engineering student with a passion for crafting innovative solutions that transcend conventional boundaries. Armed with a solid foundation in web and app development, 
-              `}
-          </p>
-        </div>
-
-        {/* Right column: Stats and description */}
-        <div className="flex flex-col justify-center mt-4 md:mt-0">
-          <div className="flex flex-wrap gap-x-8 md:gap-x-12 gap-y-4 md:gap-y-6 mb-4 md:mb-8">
-            <div>
-              <h3 className="text-4xl md:text-5xl font-bold flex items-baseline">
-                {profileData.yearsExperience || "2"}
-                <span className="text-primary text-2xl md:text-3xl">+</span>
-              </h3>
-              <p className="text-gray-400">
-                Years of
-                <br />
-                Experience
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-4xl md:text-5xl font-bold flex items-baseline">
-                {profileData.deployedProjects || "7"}
-                <span className="text-primary text-2xl md:text-3xl">+</span>
-              </h3>
-              <p className="text-gray-400">
-                Deployed
-                <br />
-                projects
-              </p>
-            </div>
-          </div>
-
-          <p className="text-gray-300">
-            {profileData.longBio2 ||
-              `!placeholder:I've honed my skills across various domains. My passion for
-            innovation drives me to constantly seek new challenges and
-            push the boundaries of what's possible in the realm of
-            software engineering. `}
-          </p>
+        <div className="space-y-4 text-gray-300 leading-relaxed">
+          {profileData.about.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
         </div>
       </div>
       <h3 className="text-xl font-bold my-4 md:my-6">My Skills</h3>
@@ -90,7 +34,7 @@ const About = () => {
                 className="group relative"
               >
                 {/* Skill icon container */}
-                <div className="bg-gray-800/70 rounded-xl hover:bg-gray-700/90 p-2 md:p-3 transition-all duration-300 transform hover:scale-110 z-10 hover:shadow-lg hover:shadow-primary/20">
+                <div className="bg-gray-800/70 rounded-xl hover:bg-gray-700/90 p-2 md:p-3 transition-all duration-300 transform hover:scale-110 z-10 hover:shadow-lg hover:shadow-black/40">
                   <img
                     src={skill.img}
                     alt={skill.skill}
@@ -122,7 +66,7 @@ const About = () => {
   const ConnectCard = () => (
     <div className="card-bg rounded-2xl p-5 md:p-10 relative overflow-hidden shadow-xl bg-gray-900/70 backdrop-blur-md">
       <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-8 flex items-center gap-2 md:gap-3 text-white">
-        <MessageSquare className="text-primary" size={20} />
+        <MessageSquare className="text-gray-200" size={20} />
         Let's Connect
       </h3>
       <Socials />
@@ -142,7 +86,7 @@ const About = () => {
   const ExperienceCard = () => (
     <div className="card-bg rounded-xl p-4 md:p-8 flex-1">
       <ProfessionalJourney />
-      <ExtraXurricular />
+      {/* <ExtraXurricular /> */}
     </div>
   );
 
