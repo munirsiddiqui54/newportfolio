@@ -53,7 +53,7 @@ export interface Extracurricular {
 const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
   name: "Munir Siddiqui",
   title: "Cloud-Native Software Engineer",
-  bio: "I build scalable backend systems and the cloud infrastructure they run on. Most recently, I helped move Postcard 2.0 from a single server to a multi-AZ AWS ECS Fargate platform, with test-gated CI/CD and four isolated environments from development to production.",
+  bio: "Cloud-native software engineer who designs scalable backend systems, cloud infrastructure and cross-platform apps with Node.js, Next.js, React Native and AWS. I work with Docker, CI/CD and automated testing, and take features from development to production across multiple environments.",
   avatar: "/munir.jpg",
   about: [
     "I started writing code in 2022 as an IT student in Mumbai, mostly to find out whether I could build something real. That question never really went away. It pulled me from college projects to leading the technical team at GDG PCE, to watching my first app go live on the Play Store, and now to running production infrastructure on AWS.",
@@ -122,9 +122,9 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
       type: "Full-time",
       duration: "Jan 2026 - Present",
       description:
-        "Working on Postcard 2.0 across architecture, infrastructure and delivery: moving it from a single server to a multi-AZ AWS platform and running it across four environments.",
+        "Building scalable backend systems and cloud infrastructure across architecture, deployment and delivery, from a single server to a multi-AZ AWS platform running across four environments.",
       highlights: [
-        "Re-architected Postcard 2.0 from a single server into a decoupled three-tier platform on AWS ECS Fargate, ALB and RDS PostgreSQL across 2 Availability Zones",
+        "Re-architected a single-server application into a decoupled three-tier platform on AWS ECS Fargate, ALB and RDS PostgreSQL across 2 Availability Zones",
         "Managed 4 isolated environments (development, testing, staging, production) and cut dev and test infrastructure costs by over 50% with scheduled shutdowns via EventBridge and Lambda",
         "Built immutable deployments with Docker, ECR and GitHub Actions, with Playwright E2E tests blocking any failing release",
         "Cut API response times by 80% with Redis caching after load testing with Autocannon and Locust, keeping every endpoint under 1 second",
