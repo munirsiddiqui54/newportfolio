@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Github, Play, Youtube } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import Highlight from "@/components/Highlight";
 
 export default function ProjectCard({
   project,
@@ -50,7 +51,7 @@ export default function ProjectCard({
           </h3>
         </Link>
         <p className={`text-gray-400 text-[13px] sm:text-sm ${compact ? "hidden sm:line-clamp-2" : "line-clamp-3"}`}>
-          {project.description}
+          <Highlight text={project.description} />
         </p>
       </div>
 

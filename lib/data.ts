@@ -63,8 +63,10 @@ const profileData: ProfileData & { extracurriculars: Extracurricular[] } = {
   ],
   // Resume v23 (resume/resume_v23.tex)
   resume:
-    "https://drive.google.com/file/d/1CtekIWU4eZhcUHv6rMoDLWk2QvnjFNVG/view?usp=sharing",
-  // Previous resume:
+    "https://drive.google.com/file/d/1Z4QEd_BMIhNTLKWgd2Nm3J1zmBySkpvd/view?usp=sharing",
+  // Previous resumes:
+  // resume:
+  //   "https://drive.google.com/file/d/1CtekIWU4eZhcUHv6rMoDLWk2QvnjFNVG/view?usp=sharing",
   // resume:
   //   "https://drive.google.com/file/d/1Qit7mygOQnVf8qejqP9F0RxKZFosaqiY/view?usp=sharing",
   skills: skillsArray,

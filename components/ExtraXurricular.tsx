@@ -9,6 +9,7 @@ import {
   Handshake,
   Megaphone,
 } from "lucide-react";
+import Highlight from "@/components/Highlight";
 
 const ExtraXurricular = () => {
   return (
@@ -60,7 +61,7 @@ const ExtraXurricular = () => {
               </div>
 
               <p className="text-gray-300 text-xs md:text-sm mb-2 md:mb-3">
-                {activity.description}
+                <Highlight text={activity.description} />
               </p>
 
               {activity.links && activity.links.length > 0 && (

@@ -5,6 +5,7 @@ import { ArrowRight, MessageSquare } from "lucide-react";
 import ProfessionalJourney from "./ProfessionalJourney";
 // import ExtraXurricular from "./ExtraXurricular";
 import Socials from "./Socials";
+import Highlight from "@/components/Highlight";
 
 const About = () => {
   // Shared components to avoid duplication
@@ -18,7 +19,7 @@ const About = () => {
 
         <div className="space-y-3 sm:space-y-4 text-gray-300 text-[13px] sm:text-base leading-relaxed">
           {profileData.about.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
+            <p key={i}><Highlight text={paragraph} /></p>
           ))}
         </div>
       </div>

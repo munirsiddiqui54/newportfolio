@@ -10,6 +10,7 @@ import {
   Youtube,
 } from "lucide-react";
 import profileData from "@/lib/data";
+import Highlight from "@/components/Highlight";
 
 type Params = Promise<{ id: string }>;
 
@@ -128,7 +129,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
         <div className="lg:col-span-2 space-y-6 sm:space-y-8">
           <section>
             <h2 className="text-[11px] tracking-wider uppercase text-gray-400 mb-3">Overview</h2>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{project.description}</p>
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed"><Highlight text={project.description} /></p>
           </section>
 
           {project.keyPoints.length > 0 && (
@@ -140,7 +141,7 @@ export default async function ProjectDetail({ params }: { params: Params }) {
                 {project.keyPoints.map((point, index) => (
                   <li key={index} className="flex gap-2.5 sm:gap-3 text-sm sm:text-base text-gray-300">
                     <span className="mt-2.5 w-1 h-1 rounded-full bg-gray-400 shrink-0" aria-hidden />
-                    <span className="leading-relaxed">{point}</span>
+                    <span className="leading-relaxed"><Highlight text={point} /></span>
                   </li>
                 ))}
               </ul>

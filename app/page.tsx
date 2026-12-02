@@ -9,6 +9,7 @@ import ProjectCard from "@/components/project-card";
 import CompanyWork from "@/components/CompanyWork";
 import SideCard from "@/components/SideCard";
 import { FEATURED_SIDE_PROJECTS } from "@/lib/projects";
+import Highlight from "@/components/Highlight";
 
 const CORE_STACK = ["AWS", "Node.js", "Next.js", "Docker", "PostgreSQL"];
 
@@ -51,7 +52,7 @@ export default function Home() {
             ))}
           </div>
           <p className="text-gray-400 max-w-2xl mx-auto md:mx-0 mb-4 md:mb-8 text-[13px] sm:text-base leading-relaxed">
-            {profileData.bio}
+            <Highlight text={profileData.bio} />
           </p>
 
           <div className="flex flex-wrap justify-center md:justify-start items-center gap-2 sm:gap-3 md:gap-4">

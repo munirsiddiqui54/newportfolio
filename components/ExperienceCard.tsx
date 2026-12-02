@@ -1,6 +1,7 @@
 import profileData, { Experience } from "@/lib/data";
 import { formatDate, getAllBlogs } from "@/lib/blogs";
 import SideCard from "@/components/SideCard";
+import Highlight from "@/components/Highlight";
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
@@ -40,14 +41,14 @@ export default function ExperienceCard({ exp }: { exp: Experience }) {
       </div>
 
       {/* Body */}
-      <p className="text-gray-400 text-[13px] sm:text-sm mt-3 sm:mt-4">{exp.description}</p>
+      <p className="text-gray-400 text-[13px] sm:text-sm mt-3 sm:mt-4"><Highlight text={exp.description} /></p>
 
       {exp.highlights && exp.highlights.length > 0 && (
         <ul className="mt-2.5 sm:mt-3 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-1.5 sm:gap-y-2">
           {exp.highlights.map((h, i) => (
             <li key={i} className="flex gap-2 sm:gap-2.5 text-[13px] sm:text-sm text-gray-300">
               <span className="mt-2 w-1 h-1 rounded-full bg-gray-400 shrink-0" aria-hidden />
-              <span>{h}</span>
+              <span><Highlight text={h} /></span>
             </li>
           ))}
         </ul>
